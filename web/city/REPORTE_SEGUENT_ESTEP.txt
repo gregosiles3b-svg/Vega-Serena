@@ -1,0 +1,6 @@
+Siguiente menor cambio a probar (world.js):
+
+- Quitar o comentar la palmera que tapa la pared izquierda del bloque norte en la vista 250.
+- Ubicación: world.js línea 1949, `let pp = pushFromStreet(F(-7.9, -4.7), 5.0); addPalm(pp[0], pp[1], 5.6, 1);`
+- Qué esperar si no cambia: este tronco/palma no debe tapar la pared en _stv_250_pair.png; Street View 250 muestra pared con palmera a la derecha, no izquierda. Si tras quitarlo la izquierda del render sigue oscura, buscar otro objeto (poste, cable, seto, adelfa) que esté en esa zona y quitarlo.
+- Validación: re-render con cámara fijada (38.9777787,1.5266753, ojo gY+1.6, heading 250, pitch -8), screenshot a _render_full.png, comparar mid_left/top_left con _stv_250_pair.png.

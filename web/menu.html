@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#a9e2f3">
+<title>Vega Serena · Menú principal</title>
+<style>
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #a9e2f3; color: #5a4636; font-family: ui-rounded, "SF Pro Rounded", "Segoe UI", "Nunito", system-ui, -apple-system, sans-serif; user-select: none; }
+body { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 24px; }
+.logo { background: #a2e4bf; color: #183827; border-radius: 14px; padding: 10px 20px; display: inline-block; margin-bottom: 8px; font-weight: 800; font-size: 28px; letter-spacing: 0.5px; }
+h1 { font-size: 42px; margin: 0 0 8px; font-weight: 800; text-align: center; }
+.sub { font-size: 16px; color: #8a7462; text-align: center; margin: 0 0 24px; max-width: 420px; }
+.cards { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 360px; }
+.card { text-decoration: none; color: #5a4636; background: rgba(255, 250, 242, 0.92); border: 2px solid rgba(255, 255, 255, 0.85); border-radius: 22px; padding: 18px 22px; display: flex; align-items: center; gap: 14px; font-size: 17px; font-weight: 800; box-shadow: 0 10px 30px rgba(70, 50, 30, 0.18); backdrop-filter: blur(8px); transition: transform 0.12s ease, background 0.12s ease; }
+.card:active { transform: scale(0.96); }
+.card .ico { font-size: 34px; }
+.card .tag { font-size: 12px; color: #8a7462; margin-left: auto; }
+@media (max-width: 600px) { h1 { font-size: 32px; } .card { font-size: 15px; padding: 14px 16px; } .card .ico { font-size: 28px; } }
+</style>
+</head>
+<body>
+  <div class="logo">Vega Serena</div>
+  <h1>Menú principal</h1>
+  <p class="sub">Elige a dónde quieres ir</p>
+  <div class="cards">
+    <a class="card" href="index.html" aria-label="Jugar a la isla de Vega Serena">
+      <span class="ico">🏝️</span>
+      <span>Isla</span>
+      <span class="tag">Cozy · Social · MVP</span>
+    </a>
+    <a class="card" href="city/index.html" aria-label="Ciudad real Puig d'en Fita">
+      <span class="ico">🏙️</span>
+      <span>Ciudad</span>
+      <span class="tag">OpenStreetMap · 1:1</span>
+    </a>
+    <a class="card" href="creator/index.html" aria-label="Creador de personajes Mii">
+      <span class="ico">👤</span>
+      <span>Creador de personajes</span>
+      <span class="tag">Personalización</span>
+    </a>
+  </div>
+  <p style="font-size:12px;color:#8a7462;margin-top:18px;text-align:center">Juega la isla · Explora la ciudad real · Crea tu personaje</p>
+</body>
+</html>

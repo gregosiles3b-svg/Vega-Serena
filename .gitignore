@@ -1,0 +1,16 @@
+# Carpeta interna de la app de escritorio
+.freebuff/
+
+# Archivos temporales
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+node_modules/
+.copilot/
+.historial-ia/
+.mapas/
+threads/
+Assets/
+godot4_project/.godot/
+godot4_project/build/

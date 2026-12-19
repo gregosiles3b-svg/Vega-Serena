@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vega Serena · Creador de personajes</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <main id="stage">
+      <canvas id="view" aria-label="Vista previa 3D del personaje"></canvas>
+      <div class="brand">
+        <span class="brand-kicker">Vega Serena</span>
+        <h1>Creador de personajes</h1>
+      </div>
+      <div class="toolbar">
+        <button id="btn-random" class="btn ghost" type="button">🎲 Aleatorio</button>
+        <button id="btn-save" class="btn primary" type="button">💾 Guardar</button>
+      </div>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+      <div class="hint">Arrastra para girar · Rueda o pinza para acercar</div>
+    </main>
+    <aside id="panel" aria-label="Opciones del personaje">
+      <header class="panel-head">
+        <h2>Tu personaje</h2>
+        <p id="save-info">Aún sin guardar</p>
+      </header>
+      <nav id="tabs" class="tabs" aria-label="Secciones"></nav>
+      <div id="tab-content" class="tab-content"></div>
+    </aside>
+  </div>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

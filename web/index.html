@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#a9e2f3">
+<title>Vega Serena · Prototipo web</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="scene" aria-label="Isla de Vega Serena"></canvas>
+<div id="labels" aria-hidden="true"><div id="bubble" class="bubble hidden"></div></div>
+<div id="vignette" aria-hidden="true"></div>
+<div id="hud">
+  <section id="status-card" class="card">
+    <div id="mood-orb" role="img" aria-label="Estado de ánimo"><span id="mood-face">🙂</span></div>
+    <div class="status-body">
+      <div class="status-head"><div class="status-title"><span id="player-name">Vecino</span><span class="status-subtitle">Vecino de Vega Serena</span></div><span id="mood-label" class="mood-label">Bien</span></div>
+      <div id="needs-list"></div>
+    </div>
+  </section>
+  <div id="top-right">
+    <div id="clock-pill" class="card"><span id="clock-icon">☀️</span><span id="clock-time">12:00</span></div>
+    <div id="coin-pill" class="card"><span id="coin-icon">💰</span><span id="coin-display">0</span></div>
+    <button id="btn-bag" class="round-btn" type="button" aria-label="Abrir bolsa">🎒<span id="bag-badge">0</span></button>
+    <button id="btn-build" class="round-btn labeled" type="button" aria-label="Modo construir">🔨<span>Construir</span></button>
+    <button id="btn-phone" class="round-btn" type="button" aria-label="Abrir móvil">📱</button>
+    <button id="btn-pet" class="round-btn" type="button" aria-label="Mascota">🐾</button>
+    <button id="btn-help" class="round-btn" type="button" aria-label="Ayuda">❓</button>
+  </div>
+  <div id="toast-area"></div>
+  <div id="hint" class="card"></div>
+  <button id="quality-toggle" class="quality-toggle" type="button">Calidad: Media</button>
+  <div id="perf-stats" class="perf-stats hidden"></div>
+  <div id="joystick" class="hidden"><div id="joystick-knob"></div></div>
+
+  <div id="build-ui" class="hidden">
+    <div id="build-tray" class="card"></div>
+    <div id="build-actions" class="card">
+      <button id="btn-rotate" class="action-btn" type="button">↻ Girar</button>
+      <button id="btn-place" class="action-btn primary" type="button">✔ Colocar</button>
+      <button id="btn-cancel" class="action-btn danger" type="button">✕ Salir</button>
+    </div>
+    <div id="build-tip" class="card">Toca el suelo para mover el mueble · Toca un mueble para recogerlo · Mantén pulsada una alfombra para recogerla</div>
+  </div>
+
+  <aside id="bag-panel" class="side-panel card hidden" aria-label="Bolsa">
+    <header class="panel-head"><h2>🎒 Bolsa</h2><button id="bag-close" class="icon-btn" type="button">✕</button></header>
+    <div class="capacity"><div class="cap-track"><div id="bag-capacity-fill"></div></div><span id="bag-capacity-text">0 / 24</span></div>
+    <div id="bag-list" class="panel-scroll"></div>
+  </aside>
+
+  <aside id="help-panel" class="side-panel card hidden" aria-label="Ayuda">
+    <header class="panel-head"><h2>❓ Cómo se juega</h2><button id="help-close" class="icon-btn" type="button">✕</button></header>
+    <div class="help-body panel-scroll">
+      <p class="help-lead">Cuida de tu personaje, recoge recursos por la isla y decora tu casa y jardín.</p>
+      <h3>Moverte</h3><ul><li>Toca el suelo para caminar.</li><li>WASD o flechas.</li></ul>
+      <h3>Cámara</h3><ul><li>Rueda para zoom.</li><li>Clic derecho y arrastrar para girar.</li></ul>
+      <button id="btn-reset" class="btn danger wide" type="button">Reiniciar partida</button>
+    </div>
+  </aside>
+
+  <aside id="phone-overlay" class="phone-overlay hidden" aria-label="Móvil">
+    <div class="phone-shell">
+      <div class="phone-dynamic-island"></div>
+      <header class="phone-status"><span id="phone-time">22:13</span><span>⌁  ▮▮▮</span></header>
+      <section class="phone-screen">
+        <div id="phone-home-page" class="phone-page">
+          <div class="phone-widget weather-widget"><b id="phone-weather">☀️ Vega Serena</b><small id="phone-coins">50 monedas</small></div>
+          <div class="phone-app-grid">
+            <button class="phone-app" data-phone-app="adoption"><span class="app-icon adoption">🐾</span><small>Adopción</small></button>
+            <button class="phone-app" data-phone-app="pets"><span class="app-icon pets">🐶</span><small>Mascotas</small></button>
+            <button class="phone-app" data-phone-app="bag"><span class="app-icon bag">🎒</span><small>Bolsa</small></button>
+            <button class="phone-app" data-phone-app="map"><span class="app-icon map">🗺️</span><small>Mapa</small></button>
+            <button class="phone-app" data-phone-app="build"><span class="app-icon build">🔨</span><small>Construir</small></button>
+            <button class="phone-app" data-phone-app="settings"><span class="app-icon settings">⚙️</span><small>Ajustes</small></button>
+          </div>
+        </div>
+        <div id="phone-app-page" class="phone-page hidden">
+          <button id="phone-back" class="phone-back" type="button">‹ Inicio</button>
+          <div id="phone-app-content"></div>
+        </div>
+      </section>
+      <div class="phone-home-row"><button id="phone-home" class="phone-home" type="button" aria-label="Inicio"></button></div>
+    </div>
+  </aside>
+
+  <aside id="pet-panel" class="pet-panel card hidden" aria-label="Mascota">
+    <header class="panel-head"><h2 id="pet-panel-name">Mascota</h2><button id="pet-panel-close" class="icon-btn" type="button">✕</button></header>
+    <div id="pet-needs" class="pet-needs"></div>
+    <div class="pet-actions">
+      <button type="button" data-pet-action="feed">🍓 Alimentar</button><button type="button" data-pet-action="pet">🤍 Acariciar</button><button type="button" data-pet-action="clean">🛁 Limpiar</button><button id="pet-start-walk" type="button">🐕 Pasear</button>
+    </div>
+  </aside>
+  <div id="walk-actions" class="walk-actions hidden">
+    <button type="button" data-walk-action="release">Soltar</button><button type="button" data-walk-action="ball">⚽ Pelota</button><button type="button" data-walk-action="frisbee">🥏 Frisbee</button><button type="button" data-walk-action="dig">⛏️ Cavar</button>
+  </div>
+</div>
+<div id="loading"><div class="spinner"></div><p>Cargando Vega Serena…</p></div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
