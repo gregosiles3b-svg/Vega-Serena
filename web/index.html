@@ -1,102 +1,147 @@
 <!doctype html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#a9e2f3">
-<title>Vega Serena · Prototipo web</title>
-<link rel="stylesheet" href="styles.css">
-</head>
-<body>
-<canvas id="scene" aria-label="Isla de Vega Serena"></canvas>
-<div id="labels" aria-hidden="true"><div id="bubble" class="bubble hidden"></div></div>
-<div id="vignette" aria-hidden="true"></div>
-<div id="hud">
-  <section id="status-card" class="card">
-    <div id="mood-orb" role="img" aria-label="Estado de ánimo"><span id="mood-face">🙂</span></div>
-    <div class="status-body">
-      <div class="status-head"><div class="status-title"><span id="player-name">Vecino</span><span class="status-subtitle">Vecino de Vega Serena</span></div><span id="mood-label" class="mood-label">Bien</span></div>
-      <div id="needs-list"></div>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Untitled Game</title>
+    <style>
+      :root {
+        --loader-bg: #100f0b;
+        --loader-fg: #f4f2ee;
+      }
+
+      @media (prefers-color-scheme: light) {
+        :root {
+          --loader-bg: #f9f9f8;
+          --loader-fg: #1b1b1b;
+        }
+      }
+
+      html,
+      body,
+      #app {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: var(--loader-bg);
+        color: var(--loader-fg);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+
+      canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+        outline: none;
+      }
+
+      #summer-loader {
+        position: fixed;
+        inset: 0;
+        z-index: 20;
+        display: grid;
+        place-items: center;
+        background: var(--loader-bg);
+        opacity: 1;
+        transition: opacity 220ms ease-out;
+      }
+
+      #summer-loader.is-hidden {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .summer-sun-breath {
+        width: 48px;
+        height: 48px;
+        color: var(--loader-fg);
+        animation: summer-sun-breath 4s ease-in-out infinite;
+        will-change: transform, opacity;
+      }
+
+      .summer-sun-spin {
+        display: block;
+        width: 100%;
+        height: 100%;
+        animation: summer-sun-spin 8s linear infinite;
+        will-change: transform;
+      }
+
+      @keyframes summer-sun-spin {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes summer-sun-breath {
+        0%,
+        100% {
+          transform: scale(0.96);
+          opacity: 0.72;
+        }
+        50% {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        #summer-loader {
+          transition: none;
+        }
+        .summer-sun-breath,
+        .summer-sun-spin {
+          animation: none;
+        }
+        .summer-sun-breath {
+          opacity: 0.9;
+        }
+      }
+    </style>
+    <script type="module" crossorigin src="./assets/index-CX9G8E2c.js"></script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="summer-loader" role="status" aria-label="Loading viewport" class="is-hidden">
+      <div class="summer-sun-breath" aria-hidden="true">
+          <svg
+            class="summer-sun-spin"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 100 100"
+            focusable="false"
+          >
+            <circle cx="50" cy="50" r="28.0" fill="currentColor" />
+            <path
+              fill="currentColor"
+              d="M50.00 0.00L50.00 17.50L41.85 17.30ZM75.00 6.70L66.25 21.85L59.29 17.61ZM93.30 25.00L78.15 33.75L74.24 26.59ZM100.00 50.00L82.50 50.00L82.70 41.85ZM93.30 75.00L78.15 66.25L82.39 59.29ZM75.00 93.30L66.25 78.15L59.29 82.39ZM50.00 100.00L50.00 82.50L41.85 82.70ZM25.00 93.30L33.75 78.15L26.59 74.24ZM6.70 75.00L21.85 66.25L17.61 59.29ZM0.00 50.00L17.50 50.00L17.30 41.85ZM6.70 25.00L21.85 33.75L25.76 26.59ZM25.00 6.70L33.75 21.85L26.59 25.76Z"
+            />
+            <path
+              fill="currentColor"
+              fill-rule="evenodd"
+              d="M50.00 0.00L50.00 17.50L58.15 17.30ZM55.97 15.95L51.40 16.07L51.40 6.26ZM75.00 6.70L66.25 21.85L73.41 25.76ZM72.19 23.50L68.18 21.31L73.08 12.82ZM93.30 25.00L78.15 33.75L82.39 40.71ZM82.47 38.15L80.09 34.25L88.58 29.34ZM100.00 50.00L82.50 50.00L82.70 58.15ZM84.05 55.97L83.93 51.40L93.74 51.40ZM93.30 75.00L78.15 66.25L74.24 73.41ZM76.50 72.19L78.69 68.18L87.18 73.08ZM75.00 93.30L66.25 78.15L73.41 74.24ZM72.19 76.50L68.18 78.69L73.08 87.18ZM50.00 100.00L50.00 82.50L58.15 82.70ZM55.97 84.05L51.40 83.93L51.40 93.74ZM25.00 93.30L33.75 78.15L40.71 82.39ZM38.15 82.47L34.25 80.09L29.34 88.58ZM6.70 75.00L21.85 66.25L25.76 73.41ZM23.50 72.19L21.31 68.18L12.82 73.08ZM0.00 50.00L17.50 50.00L17.30 58.15ZM15.95 55.97L16.07 51.40L6.26 51.40ZM6.70 25.00L21.85 33.75L17.61 40.71ZM17.53 38.15L19.91 34.25L11.42 29.34ZM25.00 6.70L33.75 21.85L40.71 17.61ZM38.15 17.53L34.25 19.91L29.34 11.42Z"
+            />
+          </svg>
+      </div>
     </div>
-  </section>
-  <div id="top-right">
-    <div id="clock-pill" class="card"><span id="clock-icon">☀️</span><span id="clock-time">12:00</span></div>
-    <div id="coin-pill" class="card"><span id="coin-icon">💰</span><span id="coin-display">0</span></div>
-    <button id="btn-bag" class="round-btn" type="button" aria-label="Abrir bolsa">🎒<span id="bag-badge">0</span></button>
-    <button id="btn-build" class="round-btn labeled" type="button" aria-label="Modo construir">🔨<span>Construir</span></button>
-    <button id="btn-phone" class="round-btn" type="button" aria-label="Abrir móvil">📱</button>
-    <button id="btn-pet" class="round-btn" type="button" aria-label="Mascota">🐾</button>
-    <button id="btn-help" class="round-btn" type="button" aria-label="Ayuda">❓</button>
-  </div>
-  <div id="toast-area"></div>
-  <div id="hint" class="card"></div>
-  <button id="quality-toggle" class="quality-toggle" type="button">Calidad: Media</button>
-  <div id="perf-stats" class="perf-stats hidden"></div>
-  <div id="joystick" class="hidden"><div id="joystick-knob"></div></div>
-
-  <div id="build-ui" class="hidden">
-    <div id="build-tray" class="card"></div>
-    <div id="build-actions" class="card">
-      <button id="btn-rotate" class="action-btn" type="button">↻ Girar</button>
-      <button id="btn-place" class="action-btn primary" type="button">✔ Colocar</button>
-      <button id="btn-cancel" class="action-btn danger" type="button">✕ Salir</button>
-    </div>
-    <div id="build-tip" class="card">Toca el suelo para mover el mueble · Toca un mueble para recogerlo · Mantén pulsada una alfombra para recogerla</div>
-  </div>
-
-  <aside id="bag-panel" class="side-panel card hidden" aria-label="Bolsa">
-    <header class="panel-head"><h2>🎒 Bolsa</h2><button id="bag-close" class="icon-btn" type="button">✕</button></header>
-    <div class="capacity"><div class="cap-track"><div id="bag-capacity-fill"></div></div><span id="bag-capacity-text">0 / 24</span></div>
-    <div id="bag-list" class="panel-scroll"></div>
-  </aside>
-
-  <aside id="help-panel" class="side-panel card hidden" aria-label="Ayuda">
-    <header class="panel-head"><h2>❓ Cómo se juega</h2><button id="help-close" class="icon-btn" type="button">✕</button></header>
-    <div class="help-body panel-scroll">
-      <p class="help-lead">Cuida de tu personaje, recoge recursos por la isla y decora tu casa y jardín.</p>
-      <h3>Moverte</h3><ul><li>Toca el suelo para caminar.</li><li>WASD o flechas.</li></ul>
-      <h3>Cámara</h3><ul><li>Rueda para zoom.</li><li>Clic derecho y arrastrar para girar.</li></ul>
-      <button id="btn-reset" class="btn danger wide" type="button">Reiniciar partida</button>
-    </div>
-  </aside>
-
-  <aside id="phone-overlay" class="phone-overlay hidden" aria-label="Móvil">
-    <div class="phone-shell">
-      <div class="phone-dynamic-island"></div>
-      <header class="phone-status"><span id="phone-time">22:13</span><span>⌁  ▮▮▮</span></header>
-      <section class="phone-screen">
-        <div id="phone-home-page" class="phone-page">
-          <div class="phone-widget weather-widget"><b id="phone-weather">☀️ Vega Serena</b><small id="phone-coins">50 monedas</small></div>
-          <div class="phone-app-grid">
-            <button class="phone-app" data-phone-app="adoption"><span class="app-icon adoption">🐾</span><small>Adopción</small></button>
-            <button class="phone-app" data-phone-app="pets"><span class="app-icon pets">🐶</span><small>Mascotas</small></button>
-            <button class="phone-app" data-phone-app="bag"><span class="app-icon bag">🎒</span><small>Bolsa</small></button>
-            <button class="phone-app" data-phone-app="map"><span class="app-icon map">🗺️</span><small>Mapa</small></button>
-            <button class="phone-app" data-phone-app="build"><span class="app-icon build">🔨</span><small>Construir</small></button>
-            <button class="phone-app" data-phone-app="settings"><span class="app-icon settings">⚙️</span><small>Ajustes</small></button>
-          </div>
+    
+    <!-- Enhanced loading overlay with progress bar -->
+    <div id="loader-overlay">
+      <div class="loader-text">
+        <div class="loader-sun-spin" aria-hidden="true"></div>
+        <div class="loader-percent" id="loader-percent">0%</div>
+        <p class="loader-subtext" id="loader-subtext">Cargando mundo...</p>
+        <div class="loader-progress">
+          <div class="loader-progress-fill" id="loader-progress-fill"></div>
         </div>
-        <div id="phone-app-page" class="phone-page hidden">
-          <button id="phone-back" class="phone-back" type="button">‹ Inicio</button>
-          <div id="phone-app-content"></div>
-        </div>
-      </section>
-      <div class="phone-home-row"><button id="phone-home" class="phone-home" type="button" aria-label="Inicio"></button></div>
+      </div>
     </div>
-  </aside>
-
-  <aside id="pet-panel" class="pet-panel card hidden" aria-label="Mascota">
-    <header class="panel-head"><h2 id="pet-panel-name">Mascota</h2><button id="pet-panel-close" class="icon-btn" type="button">✕</button></header>
-    <div id="pet-needs" class="pet-needs"></div>
-    <div class="pet-actions">
-      <button type="button" data-pet-action="feed">🍓 Alimentar</button><button type="button" data-pet-action="pet">🤍 Acariciar</button><button type="button" data-pet-action="clean">🛁 Limpiar</button><button id="pet-start-walk" type="button">🐕 Pasear</button>
-    </div>
-  </aside>
-  <div id="walk-actions" class="walk-actions hidden">
-    <button type="button" data-walk-action="release">Soltar</button><button type="button" data-walk-action="ball">⚽ Pelota</button><button type="button" data-walk-action="frisbee">🥏 Frisbee</button><button type="button" data-walk-action="dig">⛏️ Cavar</button>
-  </div>
-</div>
-<div id="loading"><div class="spinner"></div><p>Cargando Vega Serena…</p></div>
-<script type="module" src="src/main.js"></script>
-</body>
+    
+  </body>
 </html>

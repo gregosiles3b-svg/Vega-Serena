@@ -1,0 +1,11 @@
+{
+  "job_id": "e968ec32-840a-42f8-ac09-59319baa10a0",
+  "tool": "importAsset",
+  "remote_job_id": null,
+  "asset_ids": [
+    "573b2153-8f24-41ff-a06a-d0e7db1a5af9"
+  ],
+  "files": [
+    "res://public/art/chicken/3d_1782483095223.glb"
+  ]
+}

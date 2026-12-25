@@ -1,0 +1,11 @@
+{
+  "job_id": "fc4dc462-0d13-4742-88a2-8ee444429a6d",
+  "tool": "importAsset",
+  "remote_job_id": null,
+  "asset_ids": [
+    "834b9651-70e4-4da3-9848-6680eea56fef"
+  ],
+  "files": [
+    "res://public/art/sheep/3d_834b965170e44da398486680_1788121692057.glb"
+  ]
+}

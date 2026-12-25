@@ -1,0 +1,11 @@
+{
+  "job_id": "69ca6ee0-ca7b-4a18-9ff1-dc3610421b1b",
+  "tool": "importAsset",
+  "remote_job_id": null,
+  "asset_ids": [
+    "f13c536e-c3c1-4743-ae2d-dacb741fbb14"
+  ],
+  "files": [
+    "res://public/art/pig/3d_1781346002611.glb"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "job_id": "d4708d07-4515-4669-9279-073ebf1f12f7",
+  "tool": "importAsset",
+  "remote_job_id": null,
+  "asset_ids": [
+    "785ef7a3-f686-4fe5-9fa4-65c784c67544"
+  ],
+  "files": [
+    "res://public/art/cow/3d_785ef7a3f6864fe59fa465c7_1789083132834.glb"
+  ]
+}

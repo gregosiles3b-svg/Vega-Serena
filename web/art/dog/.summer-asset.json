@@ -1,0 +1,11 @@
+{
+  "job_id": "3bd33906-a0a5-4a30-98c4-860927dd0dfc",
+  "tool": "importAsset",
+  "remote_job_id": null,
+  "asset_ids": [
+    "599da9af-7cbc-49bf-b71a-29985df2ef6b"
+  ],
+  "files": [
+    "res://public/art/dog/3d_599da9af7cbc49bfb71a2998_1794272035206.glb"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "job_id": "a6355c03-927d-4763-8172-3ad4bc685ca4",
+  "tool": "importAsset",
+  "remote_job_id": null,
+  "asset_ids": [
+    "6425731e-d8c3-48b1-a37e-40ff75543b29"
+  ],
+  "files": [
+    "res://public/art/farmer/3d_6425731ed8c348b1a37e40ff_1784360151678.glb"
+  ]
+}

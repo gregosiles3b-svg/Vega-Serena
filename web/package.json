@@ -1,7 +1,0 @@
-{
-  "name": "vega-serena-web",
-  "private": true,
-  "version": "0.1.0",
-  "type": "module",
-  "description": "Prototipo web del MVP de Vega Serena (Three.js, sin build)."
-}
