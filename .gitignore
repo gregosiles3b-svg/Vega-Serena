@@ -11,6 +11,6 @@ node_modules/
 .historial-ia/
 .mapas/
 threads/
-Assets/
+/Assets/
 godot4_project/.godot/
 godot4_project/build/
